@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elon Tribe - 社区</title>
+    <style>
+        /* 基础样式 */
+        :root {
+            --primary-blue: #1e40af;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-light: #f8fafc;
+            --text-gray: #94a3b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-light);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1e293b 100%);
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #60a5fa, var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+        
+        .cta-button {
+            background: var(--primary-blue);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* 内容区块 */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+        }
+        
+        /* 关于我们 */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .about-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+        }
+        
+        .about-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-item {
+            background: var(--card-bg);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 1rem;
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        /* 团队成员 */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .team-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+        }
+        
+        .team-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            background: var(--primary-blue);
+        }
+        
+        /* 联系方式 */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--card-bg);
+            border: 1px solid #374151;
+            border-radius: 0.5rem;
+            color: var(--text-light);
+        }
+        
+        /* 页脚 */
+        .footer {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-links a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">ELON TRIBE</div>
+        <div class="nav-links">
+            <a href="#home">首页</a>
+            <a href="#about">关于</a>
+            <a href="#events">活动</a>
+            <a href="#team">团队</a>
+            <a href="#contact">联系</a>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>加入 Elon Tribe 社区</h1>
+            <p>连接创新者、梦想家和变革者</p>
+            <button class="cta-button">立即加入</button>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section class="section" id="about">
+        <h2 class="section-title">关于我们</h2>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>我们的使命</h3>
+                <p>连接全球的创新者和思想家，共同推动技术进步和社会发展。</p>
+            </div>
+            <div class="about-card">
+                <h3>社区价值</h3>
+                <p>我们相信协作、创新和知识共享的力量。</p>
+            </div>
+            <div class="about-card">
+                <h3>未来愿景</h3>
+                <p>构建一个包容、多元的科技社区生态系统。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 活动时间线 -->
+    <section class="section" id="events">
+        <h2 class="section-title">近期活动</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>社区交流会</h3>
+                <p>2024年1月15日 | 线上会议</p>
+                <p>与社区成员分享最新项目和想法。</p>
+            </div>
+            <div class="timeline-item">
+                <h3>技术工作坊</h3>
+                <p>2024年1月22日 | 线下+线上</p>
+                <p>深入学习最新技术趋势和工具。</p>
+            </div>
+            <div class="timeline-item">
+                <h3>创新峰会</h3>
+                <p>2024年2月1日 | 主要城市</p>
+                <p>年度最重要的社区聚会活动。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 团队成员 -->
+    <section class="section" id="team">
+        <h2 class="section-title">核心团队</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div style="background: #4f46e5; width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 1rem;"></div>
+                <h3>Alex Chen</h3>
+                <p>社区负责人</p>
+            </div>
+            <div class="team-card">
+                <div style="background: #059669; width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 1rem;"></div>
+                <h3>Sarah Wang</h3>
+                <p>活动策划</p>
+            </div>
+            <div class="team-card">
+                <div style="background: #dc2626; width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 1rem;"></div>
+                <h3>Mike Zhang</h3>
+                <p>技术指导</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="section" id="contact">
+        <h2 class="section-title">联系我们</h2>
+        <div class="contact-form">
+            <div class="form-group">
+                <input type="text" placeholder="您的姓名">
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="电子邮箱">
+            </div>
+            <div class="form-group">
+                <textarea rows="5" placeholder="您的消息"></textarea>
+            </div>
+            <button class="cta-button">发送消息</button>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">GitHub</a>
+            <a href="#">Discord</a>
+        </div>
+        <p>&copy; 2024 Elon Tribe. 保留所有权利。</p>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 导航栏背景变化
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(15, 23, 42, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(15, 23, 42, 0.95)';
+            }
+        });
+
+        // CTA按钮点击事件
+        document.querySelector('.cta-button').addEventListener('click', function() {
+            document.querySelector('#contact').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
